@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 
 const weekRoutes = readdirSync('./data/workouts')
-  .map((file) => /^week-(\d+)\.ts$/.exec(file))
+  .map((file) => /^week-(\d+(?:\.\d)?)\.ts$/.exec(file))
   .filter((match): match is RegExpExecArray => match !== null)
   .map((match) => `/weeks/${Number(match[1])}`)
 

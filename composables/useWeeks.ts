@@ -19,7 +19,7 @@ export function useWeeks() {
       const raw = localStorage.getItem(ACTIVE_WEEK_KEY)
       const number = Number(raw)
       chosenWeek.value =
-        raw && Number.isInteger(number) && weeks.some((week) => week.number === number) ? number : null
+        raw && Number.isFinite(number) && weeks.some((week) => week.number === number) ? number : null
     } catch {
       chosenWeek.value = null
     }

@@ -11,7 +11,7 @@ function loadWeeks(): TrainingWeek[] {
 
   for (const [path, module] of Object.entries(modules)) {
     const week = module.default
-    const fileNumber = Number(/week-(\d+)\.ts$/.exec(path)?.[1])
+    const fileNumber = Number(/week-(\d+(?:\.\d)?)\.ts$/.exec(path)?.[1])
 
     if (fileNumber !== week.number) {
       problems.push(`${path}: file name says week ${fileNumber} but "number" is ${week.number}`)

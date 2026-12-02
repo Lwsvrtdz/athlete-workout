@@ -10,6 +10,7 @@ The coach's message is a markdown file in `.agents/weekly-workouts/`, named `wee
 1. Read `types/workout.ts` (schema) and `data/workouts/_template.ts` (every structure, annotated).
 2. Create `data/workouts/week-<number>.ts` with `export default defineWeek({ ... })`. The number in the markdown name is the week `number`.
    - File name number must equal `number`.
+ - A message that is its own week between two others (e.g. `week9-part2.md`) uses a one-decimal number, `9.5` (`week-9.5.ts`). Only when the user says so.
    - Files named `week-<number>.ts` register themselves; there is no index to edit.
 3. Put the untouched message in `originalMessage`; write all other text in English (see "Language").
 4. Run `npm test` (validates ids, dates, sets) and `npm run typecheck`. Use Node 22 (`.nvmrc`) if the default Node is older.

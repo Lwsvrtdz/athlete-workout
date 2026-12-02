@@ -101,8 +101,8 @@ export function validateWeek(week: TrainingWeek): string[] {
   const problems: string[] = []
   const label = `Week ${week.number}`
 
-  if (!Number.isInteger(week.number) || week.number < 1) {
-    problems.push(`${label}: "number" must be a positive integer`)
+  if (!/^\d+(\.\d)?$/.test(String(week.number)) || week.number < 1) {
+    problems.push(`${label}: "number" must be a positive whole number or have one decimal (e.g. 9.5)`)
   }
 
   for (const field of ['startDate', 'endDate'] as const) {

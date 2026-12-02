@@ -14,6 +14,12 @@ describe('validateWeek', () => {
     expect(validateWeek(fixtureWeek)).toEqual([])
   })
 
+  it('accepts one-decimal week numbers like 9.5 and rejects others', () => {
+    expect(validateWeek({ ...fixtureWeek, number: 9.5 })).toEqual([])
+    expect(validateWeek({ ...fixtureWeek, number: 9.55 }).some((problem) => problem.includes('"number"'))).toBe(true)
+    expect(validateWeek({ ...fixtureWeek, number: 0.5 }).some((problem) => problem.includes('"number"'))).toBe(true)
+  })
+
   it('reports duplicate ids, bad dates and invalid sets', () => {
     const broken = structuredClone(fixtureWeek)
     broken.startDate = '2026-02-30'

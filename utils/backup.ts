@@ -74,7 +74,7 @@ export function sanitizeProgress(value: unknown): ProgressState | null {
 
   const state = emptyProgress()
   for (const [week, workouts] of Object.entries(value.weeks)) {
-    if (!/^\d+$/.test(week) || !isRecord(workouts)) return null
+    if (!/^\d+(\.\d)?$/.test(week) || !isRecord(workouts)) return null
 
     for (const [workoutId, entry] of Object.entries(workouts)) {
       const workout = sanitizeWorkout(entry)
