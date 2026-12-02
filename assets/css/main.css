@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+:root {
+  color-scheme: light dark;
+  --c-bg: #f4f3ef;
+  --c-surface: #ffffff;
+  --c-raised: #eceae4;
+  --c-line: #dddad2;
+  --c-line-strong: #0e0e0e;
+  --c-ink: #0e0e0e;
+  --c-muted: #5f5d57;
+  --c-accent: #d63a06;
+  --c-accent-ink: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #0e0e0e;
+    --c-surface: #171717;
+    --c-raised: #222222;
+    --c-line: #2c2c2c;
+    --c-line-strong: #f2f1ed;
+    --c-ink: #f2f1ed;
+    --c-muted: #9a978f;
+    --c-accent: #ff5a26;
+    --c-accent-ink: #0e0e0e;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 4.5rem;
+    scroll-padding-bottom: 6rem;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .display {
+    @apply font-display font-bold uppercase leading-[0.9] tracking-tight;
+  }
+
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-muted;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line-strong px-4 text-sm font-semibold transition-colors;
+    @apply hover:bg-raised disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply border-accent bg-accent text-accent-ink hover:bg-accent hover:brightness-110;
+  }
+
+  .btn-quiet {
+    @apply border-line text-muted hover:text-ink;
+  }
+
+  .field {
+    @apply min-h-11 w-full rounded-md border border-line bg-surface px-3 text-ink placeholder:text-muted/60;
+    @apply focus:border-line-strong focus:outline-none;
+  }
+
+  .panel {
+    @apply rounded-md border border-line bg-surface;
+  }
+}

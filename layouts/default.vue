@@ -1,0 +1,49 @@
+<script setup lang="ts">
+const { notice } = useWorkoutProgress()
+const route = useRoute()
+
+const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
+
+const links = [
+  { to: '/', label: 'Dashboard' },
+  { to: '/weeks', label: 'Archive' },
+  { to: '/progress', label: 'Progress' },
+]
+</script>
+
+<template>
+  <div class="min-h-dvh">
+    <header class="sticky top-0 z-20 border-b border-line bg-bg/95">
+      <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+        <NuxtLink to="/" class="display text-2xl" aria-label="Training Hub home">
+          Training<span class="text-accent">Hub</span>
+        </NuxtLink>
+        <nav aria-label="Main" class="flex h-full items-stretch gap-1">
+          <NuxtLink
+            v-for="link in links"
+            :key="link.to"
+            :to="link.to"
+            class="flex items-center border-b-2 px-2.5 text-sm font-semibold hover:text-ink sm:px-3"
+            :class="isActive(link.to) ? 'border-accent text-ink' : 'border-transparent text-muted'"
+            :aria-current="isActive(link.to) ? 'page' : undefined"
+          >
+            {{ link.label }}
+          </NuxtLink>
+        </nav>
+      </div>
+    </header>
+
+    <p
+      v-if="notice"
+      role="alert"
+      class="border-b border-accent bg-accent/10 px-4 py-2 text-center text-sm"
+    >
+      {{ notice }}
+      <button class="ml-2 font-semibold underline" @click="notice = null">Dismiss</button>
+    </p>
+
+    <main class="mx-auto max-w-5xl px-4 pb-24 pt-6 sm:pt-10">
+      <slot />
+    </main>
+  </div>
+</template>
