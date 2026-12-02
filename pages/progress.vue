@@ -58,7 +58,7 @@ function formatSet(set: { reps: number | null; weight: number | null }) {
         </dd>
         <p class="mt-1 text-xs text-muted">
           Weeks with a completed workout, out of the last {{ totals.recentWeeks }}
-          {{ totals.recentWeeks === 1 ? 'week' : 'weeks' }} in the archive.
+          {{ totals.recentWeeks === 1 ? 'week' : 'weeks' }} in total.
         </p>
       </div>
     </dl>

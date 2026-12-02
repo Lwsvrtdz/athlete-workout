@@ -6,7 +6,7 @@ const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.s
 
 const links = [
   { to: '/', label: 'Dashboard' },
-  { to: '/weeks', label: 'Archive' },
+  { to: '/weeks', label: 'Weeks' },
   { to: '/progress', label: 'Progress' },
 ]
 </script>

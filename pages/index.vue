@@ -24,7 +24,7 @@ const previousWeeks = computed(() =>
 <template>
   <div>
     <EmptyState v-if="!currentWeek" title="No training weeks yet">
-      <p>The archive is empty. Each training week lives in its own file in <code>data/workouts</code>.</p>
+      <p>No training weeks have been added yet. Each training week lives in its own file in <code>data/workouts</code>.</p>
       <p>
         To add the first one, copy the coach's workout message from Messenger and ask your AI coding agent
         to “add this week”. It converts the message into <code>week-&lt;number&gt;.ts</code> and the week
@@ -142,7 +142,7 @@ const previousWeeks = computed(() =>
                 </NuxtLink>
               </li>
             </ul>
-            <NuxtLink to="/weeks" class="mt-3 inline-block text-sm font-semibold underline">Full archive</NuxtLink>
+            <NuxtLink to="/weeks" class="mt-3 inline-block text-sm font-semibold underline">All weeks</NuxtLink>
           </section>
         </aside>
       </div>

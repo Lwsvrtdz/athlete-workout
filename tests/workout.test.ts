@@ -70,19 +70,19 @@ describe('getTrackables', () => {
 })
 
 describe('resolveActiveWeek', () => {
-  const weeksInArchive = [
+  const allWeeks = [
     { ...fixtureWeek, number: 3 },
     { ...fixtureWeek, number: 1 },
     { ...fixtureWeek, number: 2 },
   ]
 
   it('uses the athlete\'s chosen week when that week exists', () => {
-    expect(resolveActiveWeek(weeksInArchive, 2)?.number).toBe(2)
+    expect(resolveActiveWeek(allWeeks, 2)?.number).toBe(2)
   })
 
-  it('defaults to week 1 when nothing is chosen or the choice is not in the archive', () => {
-    expect(resolveActiveWeek(weeksInArchive, null)?.number).toBe(1)
-    expect(resolveActiveWeek(weeksInArchive, 9)?.number).toBe(1)
+  it('defaults to week 1 when nothing is chosen or the choice does not exist', () => {
+    expect(resolveActiveWeek(allWeeks, null)?.number).toBe(1)
+    expect(resolveActiveWeek(allWeeks, 9)?.number).toBe(1)
   })
 
   it('returns null without weeks', () => {

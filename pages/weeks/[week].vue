@@ -41,7 +41,7 @@ function select(id: string, session = 1) {
 <template>
   <div>
     <nav class="flex items-center justify-between text-sm font-semibold" aria-label="Weeks">
-      <NuxtLink to="/weeks" class="min-h-11 content-center text-muted hover:text-ink">← Archive</NuxtLink>
+      <NuxtLink to="/weeks" class="min-h-11 content-center text-muted hover:text-ink">← All weeks</NuxtLink>
       <div class="flex gap-4">
         <NuxtLink v-if="previous" :to="`/weeks/${previous.number}`" class="min-h-11 content-center hover:text-accent">
           ‹ Week {{ previous.number }}

@@ -16,7 +16,7 @@ defineProps<{ error: NuxtError }>()
       </p>
       <div class="mt-6 flex gap-3">
         <button class="btn btn-primary" @click="clearError({ redirect: '/' })">Dashboard</button>
-        <button class="btn" @click="clearError({ redirect: '/weeks' })">Archive</button>
+        <button class="btn" @click="clearError({ redirect: '/weeks' })">Weeks</button>
       </div>
     </div>
   </NuxtLayout>

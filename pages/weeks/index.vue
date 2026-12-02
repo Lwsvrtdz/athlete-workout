@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useHead({ title: 'Archive · Training Hub' })
+useHead({ title: 'Weeks · Training Hub' })
 
 const { weeks, currentWeek } = useWeeks()
 const { state } = useWorkoutProgress()
@@ -58,7 +58,7 @@ function clearFilters() {
 <template>
   <div>
     <p class="label">{{ weeks.length }} {{ weeks.length === 1 ? 'week' : 'weeks' }}</p>
-    <h1 class="display mt-1 text-6xl sm:text-7xl">Archive</h1>
+    <h1 class="display mt-1 text-6xl sm:text-7xl">Weeks</h1>
 
     <EmptyState v-if="weeks.length === 0" class="mt-8" title="No weeks yet">
       <p>Weeks appear here once they are added to <code>data/workouts</code>.</p>

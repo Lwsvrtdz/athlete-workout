@@ -1,6 +1,6 @@
 # Training Hub
 
-Weekly training archive and personal progress log. Nuxt 3, Vue 3, TypeScript, Tailwind CSS 4. Static, no backend.
+Weekly training plan and personal progress log. Nuxt 3, Vue 3, TypeScript, Tailwind CSS 4. Static, no backend.
 
 ## Run
 
@@ -12,7 +12,7 @@ npm run dev
 
 ## Add a week
 
-Copy the coach's Messenger message and ask your AI coding agent: *"Add this week"*. It follows [AGENTS.md](AGENTS.md) and creates `data/workouts/week-<number>.ts`. The week appears in the archive and dashboard automatically.
+Copy the coach's Messenger message and ask your AI coding agent: *"Add this week"*. It follows [AGENTS.md](AGENTS.md) and creates `data/workouts/week-<number>.ts`. The week appears on the Weeks page and the dashboard automatically.
 
 ## Deploy (Vercel)
 

@@ -27,7 +27,7 @@ export default defineNuxtConfig({
       title: 'Training Hub',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Weekly training archive and personal progress log.' },
+        { name: 'description', content: 'Weekly training plan and personal progress log.' },
         { name: 'theme-color', content: '#0e0e0e' },
       ],
     },
