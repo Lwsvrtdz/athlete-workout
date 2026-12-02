@@ -5,21 +5,12 @@ const ACTIVE_WEEK_KEY = 'training-hub:active-week'
 let listening = false
 
 export function useWeeks() {
-  // Stays null during SSR/prerender and is set after mount, so the "current week"
-  // can follow the visitor's date without causing a hydration mismatch.
-  const today = useState<string | null>('today', () => null)
   const chosenWeek = useState<number | null>('active-week', () => null)
 
-  const currentWeek = computed(() => resolveActiveWeek(weeks, chosenWeek.value, today.value))
+  const currentWeek = computed(() => resolveActiveWeek(weeks, chosenWeek.value))
 
   function getWeek(number: number) {
     return weeks.find((week) => week.number === number)
-  }
-
-  function setToday() {
-    const now = new Date()
-    const pad = (value: number) => String(value).padStart(2, '0')
-    today.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
   }
 
   function readActiveWeek() {
@@ -51,5 +42,5 @@ export function useWeeks() {
     }
   }
 
-  return { weeks, currentWeek, getWeek, setToday, readActiveWeek, setActiveWeek }
+  return { weeks, currentWeek, getWeek, readActiveWeek, setActiveWeek }
 }

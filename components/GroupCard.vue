@@ -7,19 +7,22 @@ const props = defineProps<{
   group: ExerciseGroup
 }>()
 
-const { exerciseProgress, updateExercise, updateSet } = useWorkoutProgress()
+const { exerciseProgress, updateExercise, updateSet, setAllSets } = useWorkoutProgress()
 
 const showTitle = computed(
   () => props.group.title && props.group.title.toLowerCase() !== FORMAT_LABELS[props.group.format].toLowerCase(),
 )
 const isSuperset = computed(() => props.group.format === 'superset')
 const progress = computed(() => exerciseProgress(props.weekNumber, props.sessionKey, props.group.id))
-const rounds = computed(() => props.group.rounds ?? 0)
+const setCount = computed(() => props.group.rounds ?? 1)
+const allDone = computed(() =>
+  Array.from({ length: setCount.value }, (_, index) => progress.value?.sets[index]?.completed).every(Boolean),
+)
 
 const details = computed(() => {
   const parts: string[] = []
   if (props.group.sets !== undefined) parts.push(`${props.group.sets} sets`)
-  if (props.group.rounds !== undefined) parts.push(`${props.group.rounds} rounds`)
+  if (props.group.rounds !== undefined) parts.push(`${props.group.rounds} ${props.group.rounds === 1 ? 'set' : 'sets'}`)
   if (props.group.duration) parts.push(props.group.duration)
   if (props.group.rest) parts.push(`Rest ${props.group.rest}`)
   return parts
@@ -59,37 +62,54 @@ const details = computed(() => {
       </ul>
 
       <div class="py-4">
-        <p class="label mb-1">Your result</p>
-        <div class="flex flex-wrap items-center gap-2">
-          <template v-if="rounds > 0">
-            <CheckButton
-              v-for="round in rounds"
-              :key="round"
-              :checked="progress?.sets[round - 1]?.completed === true"
-              :label="`Round ${round} completed`"
-              @toggle="
-                updateSet(weekNumber, sessionKey, group.id, round - 1, {
-                  completed: !progress?.sets[round - 1]?.completed,
-                })
-              "
-            />
-          </template>
-          <CheckButton
-            v-else
-            :checked="progress?.completed === true"
-            :label="`${group.title ?? FORMAT_LABELS[group.format]} completed`"
-            @toggle="updateExercise(weekNumber, sessionKey, group.id, { completed: !progress?.completed })"
-          />
+        <div class="mb-1 flex items-center justify-between">
+          <p class="label">Your {{ setCount === 1 ? 'set' : 'sets' }}</p>
+          <button
+            type="button"
+            class="min-h-9 px-1 text-xs font-semibold text-muted underline hover:text-ink"
+            @click="setAllSets(weekNumber, sessionKey, group.id, setCount, !allDone)"
+          >
+            {{ allDone ? 'Clear all' : 'Complete all sets' }}
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button
+            v-for="set in setCount"
+            :key="set"
+            type="button"
+            class="flex min-h-11 min-w-20 items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-semibold transition-colors"
+            :class="
+              progress?.sets[set - 1]?.completed
+                ? 'border-accent bg-accent text-accent-ink'
+                : 'border-line-strong hover:bg-raised'
+            "
+            :aria-pressed="progress?.sets[set - 1]?.completed === true"
+            @click="updateSet(weekNumber, sessionKey, group.id, set - 1, { completed: !progress?.sets[set - 1]?.completed })"
+          >
+            <svg
+              v-if="progress?.sets[set - 1]?.completed"
+              viewBox="0 0 20 20"
+              class="size-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              aria-hidden="true"
+            >
+              <path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Set {{ set }}
+          </button>
+        </div>
+        <label class="mt-3 block">
+          <span class="label">Score or note (optional)</span>
           <input
-            class="field min-w-40 flex-1"
+            class="field mt-1"
             type="text"
-            aria-label="Result"
-            placeholder="Result, e.g. rounds or time"
+            placeholder="e.g. total reps or time"
             :value="progress?.result ?? ''"
             @input="updateExercise(weekNumber, sessionKey, group.id, { result: ($event.target as HTMLInputElement).value })"
           />
-        </div>
-        <p v-if="rounds > 0" class="mt-1 text-xs text-muted">Tap a box for each completed round.</p>
+        </label>
       </div>
     </template>
   </section>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { weeks } from '../data/workouts'
-import { findCurrentWeek, getTrackables, resolveActiveWeek, validateWeek } from '../utils/workout'
+import { getTrackables, resolveActiveWeek, validateWeek } from '../utils/workout'
 import { fixtureWeek } from './fixtures'
 
 describe('registered workout data', () => {
@@ -49,45 +49,28 @@ describe('getTrackables', () => {
       ['ramp', 2],
       ['ss1', 3],
       ['ss2', 3],
-      ['amrap', 0],
+      ['amrap', 1],
     ])
   })
 })
 
-describe('findCurrentWeek', () => {
-  const dated = [
-    { ...fixtureWeek, number: 1, startDate: '2026-01-05', endDate: '2026-01-11' },
-    { ...fixtureWeek, number: 2, startDate: '2026-01-12', endDate: '2026-01-18' },
-    { ...fixtureWeek, number: 3, startDate: undefined, endDate: undefined },
-  ]
-
-  it('picks the week containing today', () => {
-    expect(findCurrentWeek(dated, '2026-01-13')?.number).toBe(2)
-  })
-
-  it('falls back to the highest week number', () => {
-    expect(findCurrentWeek(dated, '2027-01-01')?.number).toBe(3)
-    expect(findCurrentWeek(dated, null)?.number).toBe(3)
-  })
-
-  it('returns null without weeks', () => {
-    expect(findCurrentWeek([], null)).toBeNull()
-  })
-})
-
 describe('resolveActiveWeek', () => {
-  const dated = [
-    { ...fixtureWeek, number: 1, startDate: '2026-01-05', endDate: '2026-01-11' },
-    { ...fixtureWeek, number: 2, startDate: '2026-01-12', endDate: '2026-01-18' },
-    { ...fixtureWeek, number: 3, startDate: undefined, endDate: undefined },
+  const weeksInArchive = [
+    { ...fixtureWeek, number: 3 },
+    { ...fixtureWeek, number: 1 },
+    { ...fixtureWeek, number: 2 },
   ]
 
   it('uses the athlete\'s chosen week when that week exists', () => {
-    expect(resolveActiveWeek(dated, 1, '2026-01-13')?.number).toBe(1)
+    expect(resolveActiveWeek(weeksInArchive, 2)?.number).toBe(2)
   })
 
-  it('falls back when nothing is chosen or the choice is not in the archive', () => {
-    expect(resolveActiveWeek(dated, null, '2026-01-13')?.number).toBe(2)
-    expect(resolveActiveWeek(dated, 9, '2026-01-13')?.number).toBe(2)
+  it('defaults to week 1 when nothing is chosen or the choice is not in the archive', () => {
+    expect(resolveActiveWeek(weeksInArchive, null)?.number).toBe(1)
+    expect(resolveActiveWeek(weeksInArchive, 9)?.number).toBe(1)
+  })
+
+  it('returns null without weeks', () => {
+    expect(resolveActiveWeek([], null)).toBeNull()
   })
 })

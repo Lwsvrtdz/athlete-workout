@@ -61,9 +61,9 @@ Only correct genuine transcription mistakes, and keep existing ids unchanged.
 - `data/workouts/` – one file per week, auto-registered in `index.ts` (validated at build; invalid data fails the build).
 - `types/` – `workout.ts` (shared plan), `progress.ts` (private athlete data, stored separately from the plan).
 - `utils/` – pure logic (validation, progress maths, history, backup parse/merge); covered by `tests/`.
-- `composables/useWorkoutProgress.ts` – the only place that touches `localStorage` (client-side, loaded in `onMounted` to avoid hydration mismatches). `useWeeks.ts` – week lookup and "current week".
+- `composables/useWorkoutProgress.ts` – the only place that touches `localStorage` (client-side, loaded in `onMounted` to avoid hydration mismatches). `useWeeks.ts` – week lookup and the athlete's active week.
 - `components/` – one renderer for all workouts (`WorkoutView` → `BlockView` → `ExerciseCard` / `GroupCard`). No week-specific UI.
-- The athlete's week is the number they saved in this browser. If they have not chosen, or that week is gone, use the week whose `startDate`–`endDate` contains today, otherwise the highest week number. Do not add a week picker when adding a week.
+- The athlete's week is the number they saved in this browser. If they have not chosen, or that week is gone, use week 1 (or the lowest week number that exists). Dates do not change the default. Do not add a week picker when adding a week.
 
 ## Commands
 

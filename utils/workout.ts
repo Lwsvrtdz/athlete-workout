@@ -66,7 +66,7 @@ export function getTrackables(workout: Workout): Trackable[] {
           id: block.id,
           name: block.title ?? block.format,
           kind: 'group',
-          setCount: block.rounds ?? 0,
+          setCount: block.rounds ?? 1,
           group: block,
         })
       }
@@ -80,30 +80,13 @@ export function sortedWeeks(weeks: TrainingWeek[]): TrainingWeek[] {
   return [...weeks].sort((a, b) => a.number - b.number)
 }
 
-export function findCurrentWeek(weeks: TrainingWeek[], today: string | null): TrainingWeek | null {
-  if (weeks.length === 0) return null
-
-  if (today) {
-    const dated = weeks.find(
-      (week) => week.startDate && week.endDate && week.startDate <= today && today <= week.endDate,
-    )
-    if (dated) return dated
-  }
-
-  return weeks.reduce((latest, week) => (week.number > latest.number ? week : latest))
-}
-
-/** The athlete's chosen week, or the date/latest default when they have not chosen one that exists. */
-export function resolveActiveWeek(
-  weeks: TrainingWeek[],
-  chosen: number | null,
-  today: string | null,
-): TrainingWeek | null {
+/** The athlete's chosen week, or the first week (week 1) when they have not chosen one that exists. */
+export function resolveActiveWeek(weeks: TrainingWeek[], chosen: number | null): TrainingWeek | null {
   if (chosen != null) {
     const match = weeks.find((week) => week.number === chosen)
     if (match) return match
   }
-  return findCurrentWeek(weeks, today)
+  return sortedWeeks(weeks)[0] ?? null
 }
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
