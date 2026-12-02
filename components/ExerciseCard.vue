@@ -20,6 +20,7 @@ const progress = computed(() => exerciseProgress(props.weekNumber, props.session
     <PrescriptionSummary :exercise="exercise" :inherited-sets="group?.sets" :inherited-rest="group?.rest" />
     <p v-if="exercise.instructions" class="mt-2 whitespace-pre-line text-sm">{{ exercise.instructions }}</p>
     <VideoPlayer v-if="exercise.videoUrl" :url="exercise.videoUrl" :title="exercise.name" />
+    <VideoPlayer v-if="exercise.secondVideoUrl" :url="exercise.secondVideoUrl" :title="exercise.name" />
 
     <SetTracker
       v-if="setCount > 0"

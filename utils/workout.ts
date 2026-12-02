@@ -137,8 +137,10 @@ export function validateWeek(week: TrainingWeek): string[] {
       ids.add(id ?? '')
     }
     const checkSets = (exercise: Exercise) => {
-      if (exercise.videoUrl !== undefined && !/^https?:\/\//.test(exercise.videoUrl)) {
-        problems.push(`${where}: "${exercise.name}" has an invalid "videoUrl"`)
+      for (const url of [exercise.videoUrl, exercise.secondVideoUrl]) {
+        if (url !== undefined && !/^https?:\/\//.test(url)) {
+          problems.push(`${where}: "${exercise.name}" has an invalid "videoUrl"`)
+        }
       }
       if (exercise.sets !== undefined && (!Number.isInteger(exercise.sets) || exercise.sets < 1)) {
         problems.push(`${where}: "${exercise.name}" has an invalid "sets"`)

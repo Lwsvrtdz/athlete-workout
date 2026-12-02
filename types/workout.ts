@@ -37,6 +37,8 @@ export interface Exercise {
   instructions?: string
   /** Demo video (YouTube etc.) exactly as the coach shared it. */
   videoUrl?: string
+  /** A second demo for the same exercise, e.g. the band version next to the cable one. */
+  secondVideoUrl?: string
   /** Coach's exact wording for this line when it does not map cleanly onto the fields above. */
   original?: string
 }

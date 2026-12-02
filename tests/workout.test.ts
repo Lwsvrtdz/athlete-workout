@@ -27,6 +27,21 @@ describe('validateWeek', () => {
     expect(problems.some((problem) => problem.includes('invalid "sets"'))).toBe(true)
   })
 
+  it('accepts a second video link and rejects a broken one', () => {
+    const valid = structuredClone(fixtureWeek)
+    valid.workouts[0]!.main.push({
+      kind: 'exercise',
+      id: 'press',
+      name: 'Press',
+      secondVideoUrl: 'https://www.youtube.com/shorts/99evyH71IWs',
+    })
+    expect(validateWeek(valid)).toEqual([])
+
+    const broken = structuredClone(valid)
+    broken.workouts[0]!.main[3] = { kind: 'exercise', id: 'press', name: 'Press', secondVideoUrl: 'youtube.com/x' }
+    expect(validateWeek(broken).some((problem) => problem.includes('"videoUrl"'))).toBe(true)
+  })
+
   it('rejects invalid sessions and video links', () => {
     const broken = structuredClone(fixtureWeek)
     broken.workouts[0]!.sessions = 0
