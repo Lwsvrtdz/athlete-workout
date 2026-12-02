@@ -34,7 +34,7 @@ lying Leg Raises: 6 repshttps://www.youtube.com/shorts/FijNSgahpz0`,
   workouts: [
     {
       id: 'day-1',
-      name: 'Workout 1',
+      name: 'Week 6',
       main: [
         {
           kind: 'note',

@@ -15,7 +15,7 @@ ngayon bakit within 3 mins yung matitira sa 3 mins yan yung magiging rest nyo pe
   workouts: [
     {
       id: 'workout-1',
-      name: 'Workout 1',
+      name: 'Week 1',
       main: [
         {
           kind: 'group',

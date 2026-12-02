@@ -26,7 +26,7 @@ https://www.youtube.com/shorts/Ye5-fuRryec`,
   workouts: [
     {
       id: 'day-1',
-      name: 'Workout 1',
+      name: 'Week 7',
       main: [
         {
           kind: 'note',

@@ -24,7 +24,7 @@ https://youtube.com/shorts/DJweKcU86pg?si=huqlbtMjmrr2ElMO`,
   workouts: [
     {
       id: 'workout-1',
-      name: 'Workout 1',
+      name: 'Week 2',
       main: [
         { kind: 'note', id: 'n1', text: "This week's workload is anti-rotation." },
         {

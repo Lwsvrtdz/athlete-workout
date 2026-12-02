@@ -26,6 +26,14 @@ export function buildSessionKey(workoutId: string, session: number): string {
   return `${workoutId}:${session}`
 }
 
+const GENERIC_WORKOUT_NAME = /^(Week \d+(\.\d)?|Workout \d+)$/
+
+export function workoutLabel(week: Pick<TrainingWeek, 'number'>, workout: Pick<Workout, 'name'>): string {
+  const weekLabel = `Week ${week.number}`
+  const title = workout.name.trim()
+  return title && !GENERIC_WORKOUT_NAME.test(title) ? `${weekLabel} - ${title}` : weekLabel
+}
+
 export function defineWeek(week: TrainingWeek): TrainingWeek {
   return week
 }

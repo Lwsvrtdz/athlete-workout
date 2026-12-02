@@ -31,7 +31,7 @@ you rest`,
   workouts: [
     {
       id: 'day-1',
-      name: 'Workout 1',
+      name: 'Week 5',
       main: [
         {
           kind: 'exercise',

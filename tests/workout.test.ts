@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import { weeks } from '../data/workouts'
-import { getTrackables, resolveActiveWeek, validateWeek } from '../utils/workout'
+import { getTrackables, resolveActiveWeek, validateWeek, workoutLabel } from '../utils/workout'
 import { fixtureWeek } from './fixtures'
+
+describe('workoutLabel', () => {
+  it('shows the week number followed by a real workout title', () => {
+    expect(workoutLabel({ number: 14 }, { name: 'Hinge & Vertical Pull' })).toBe('Week 14 - Hinge & Vertical Pull')
+  })
+
+  it('shows only the week number when there is no title', () => {
+    expect(workoutLabel({ number: 8 }, { name: 'Week 8' })).toBe('Week 8')
+    expect(workoutLabel({ number: 9.5 }, { name: 'Workout 1' })).toBe('Week 9.5')
+    expect(workoutLabel({ number: 3 }, { name: '  ' })).toBe('Week 3')
+  })
+})
 
 describe('registered workout data', () => {
   it('loads without validation problems', () => {

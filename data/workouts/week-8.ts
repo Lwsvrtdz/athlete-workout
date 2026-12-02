@@ -43,7 +43,7 @@ https://www.youtube.com/shorts/61D_iI-mzYg`,
   workouts: [
     {
       id: 'day-1',
-      name: 'Workout 1',
+      name: 'Week 8',
       warmup: [
         {
           kind: 'note',

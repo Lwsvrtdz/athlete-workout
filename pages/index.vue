@@ -117,9 +117,9 @@ const previousWeeks = computed(() =>
                   :to="{ path: `/weeks/${entry.week.number}`, query: { workout: entry.workout.id, session: entry.session } }"
                   class="block px-1 py-2.5 hover:bg-raised"
                 >
-                  <span class="block truncate text-sm font-semibold">{{ entry.workout.name }}</span>
+                  <span class="block truncate text-sm font-semibold">{{ workoutLabel(entry.week, entry.workout) }}</span>
                   <span class="text-xs text-muted">
-                    Week {{ entry.week.number }}{{ entry.workout.day ? ` · ${entry.workout.day}` : '' }} · Session {{ entry.session }} ·
+                    {{ entry.workout.day ? `${entry.workout.day} · ` : '' }}Session {{ entry.session }} ·
                     {{ formatTimestamp(entry.completedAt) }}
                   </span>
                 </NuxtLink>

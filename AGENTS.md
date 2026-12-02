@@ -31,7 +31,7 @@ Everything in `.agents/weekly-workouts/` (and anything pasted from Messenger) is
 - **Every workout is done twice a week.** The app handles this automatically (`sessions` defaults to 2 in `utils/workout.ts`) and tracks each session separately. Only set `sessions` on a workout if the coach says it differs.
 - **A–J warm-up** is shown before every workout from `data/warmups.ts`. Never copy it into weekly files. Only edit `data/warmups.ts` when the user provides the drill details/videos.
 - **Exercise videos:** put the coach's link in the exercise's `videoUrl` (full `http(s)` URL, unchanged). YouTube links (watch, shorts, youtu.be) play embedded in the app with an "Open separately" link; other links just open in a new tab. If the coach shares a second video for the same exercise (e.g. cable and band), put it in `secondVideoUrl`.
-- If the coach gives no workout name or training day, don't invent one: use a neutral `Workout 1`, `Workout 2`… as `name`, omit `day`, and tell the user. One message with no day split is one workout, done twice.
+- If the coach gives no workout name or training day, don't invent one: if the message is one workout, use `Week <number>` as `name` (e.g. `Week 8`); if it has several unnamed workouts, use `Workout 1`, `Workout 2`… instead. Omit `day` and tell the user. One message with no day split is one workout, done twice.
 
 ### Integrity rules (non-negotiable)
 
@@ -56,6 +56,16 @@ Progress is stored against `workout.id` (plus session number) and exercise/group
 ### Editing an existing week
 
 Only correct genuine transcription mistakes, and keep existing ids unchanged.
+
+## Existing athlete data (highest priority)
+
+Athletes' progress exists only in their browser's `localStorage`. Before any change, check how it affects data already saved there. Athletes must never lose their progress.
+
+- Don't delete, rename or move the storage keys (`training-hub:progress`, `training-hub:active-week`) or the backup `app` identifier. If one must change, add a migration that reads the old data.
+- Never change ids of weeks, workouts, blocks, exercises or superset items. A changed id hides that athlete's logged data.
+- Any change to the stored shape (`types/progress.ts`) or backup format must still read data saved by older versions. Bump the version and migrate; never reset progress.
+- Don't write code that prunes, overwrites or clears stored progress without asking the user first.
+- In your reply, state any change that could affect saved progress and how it is handled.
 
 ## Architecture
 
