@@ -45,5 +45,19 @@ const links = [
     <main class="mx-auto max-w-5xl px-4 pb-24 pt-6 sm:pt-10">
       <slot />
     </main>
+
+    <footer class="border-t border-line">
+      <p class="mx-auto max-w-5xl px-4 py-6 text-sm text-muted">
+        Built by
+        <a
+          href="https://lws-portfolio.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold underline underline-offset-2 hover:text-ink"
+        >
+          Louise Ishmael Virtudazo<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </p>
+    </footer>
   </div>
 </template>

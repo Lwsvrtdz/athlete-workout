@@ -2,6 +2,8 @@
 
 Weekly training plan and personal progress log. Nuxt 3, Vue 3, TypeScript, Tailwind CSS 4. Static, no backend.
 
+Created by [Louise Ishmael Virtudazo](https://lws-portfolio.vercel.app/).
+
 ## Run
 
 ```bash

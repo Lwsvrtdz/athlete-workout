@@ -1,5 +1,9 @@
 {
   "name": "training-hub",
+  "author": {
+    "name": "Louise Ishmael Virtudazo",
+    "url": "https://lws-portfolio.vercel.app/"
+  },
   "private": true,
   "type": "module",
   "scripts": {

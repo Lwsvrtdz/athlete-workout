@@ -28,6 +28,7 @@ export default defineNuxtConfig({
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'Weekly training plan and personal progress log.' },
+        { name: 'author', content: 'Louise Ishmael Virtudazo' },
         { name: 'theme-color', content: '#0e0e0e' },
       ],
     },
