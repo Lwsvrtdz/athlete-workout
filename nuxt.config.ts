@@ -9,6 +9,7 @@ const weekRoutes = readdirSync('./data/workouts')
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
+  modules: ['@vite-pwa/nuxt'],
   css: [
     '@fontsource-variable/inter',
     '@fontsource/barlow-condensed/600.css',
@@ -29,9 +30,50 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'Weekly training plan and personal progress log.' },
         { name: 'author', content: 'Louise Ishmael Virtudazo' },
-        { name: 'theme-color', content: '#0e0e0e' },
+        { name: 'theme-color', content: '#f4f3ef', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#0e0e0e', media: '(prefers-color-scheme: dark)' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-title', content: 'Training Hub' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
+      ],
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', href: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon-180x180.png' },
       ],
     },
+  },
+  pwa: {
+    registerType: 'autoUpdate',
+    manifest: {
+      id: '/',
+      name: 'Training Hub',
+      short_name: 'Training Hub',
+      description: 'Weekly training plan and personal progress log.',
+      lang: 'en',
+      start_url: '/',
+      scope: '/',
+      display: 'standalone',
+      theme_color: '#0e0e0e',
+      background_color: '#0e0e0e',
+      categories: ['health', 'fitness', 'sports'],
+      icons: [
+        { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
+        { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+        { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+        { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
+    },
+    workbox: {
+      navigateFallback: '/',
+      globPatterns: ['**/*.{js,css,html,json,svg,png,ico,woff,woff2}'],
+      // Requesting /404 or /200 answers with an error status, which would make the whole precache fail.
+      globIgnores: ['**/200.html', '**/404.html'],
+      cleanupOutdatedCaches: true,
+    },
+    client: { installPrompt: false },
+    devOptions: { enabled: false },
   },
   nitro: {
     prerender: {

@@ -63,6 +63,7 @@ Only correct genuine transcription mistakes, and keep existing ids unchanged.
 - `utils/` – pure logic (validation, progress maths, history, backup parse/merge); covered by `tests/`.
 - `composables/useWorkoutProgress.ts` – the only place that touches `localStorage` (client-side, loaded in `onMounted` to avoid hydration mismatches). `useWeeks.ts` – week lookup and the athlete's active week.
 - `components/` – one renderer for all workouts (`WorkoutView` → `BlockView` → `ExerciseCard` / `GroupCard`). No week-specific UI.
+- PWA: `@vite-pwa/nuxt` (config under `pwa` in `nuxt.config.ts`) precaches every prerendered page so the app works offline, and updates itself on the next visit after a deploy. Icons are generated from `public/icon.svg` with `npm run generate-pwa-assets` (config in `pwa-assets.config.ts`). New weeks need no PWA changes.
 - The athlete's week is the number they saved in this browser. If they have not chosen, or that week is gone, use week 1 (or the lowest week number that exists). Dates do not change the default. Do not add a week picker when adding a week.
 
 ## Commands
