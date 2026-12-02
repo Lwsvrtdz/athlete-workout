@@ -105,10 +105,10 @@ export function parseBackup(text: string): ParseResult {
   }
 
   if (!isRecord(data) || data.app !== BACKUP_APP) {
-    return { ok: false, error: 'This is not a Training Hub backup file.' }
+    return { ok: false, error: 'This is not a Training Hub Etivac backup file.' }
   }
   if (typeof data.formatVersion !== 'number' || data.formatVersion > BACKUP_FORMAT_VERSION) {
-    return { ok: false, error: 'This backup was made by a newer version of Training Hub.' }
+    return { ok: false, error: 'This backup was made by a newer version of Training Hub Etivac.' }
   }
   if (data.formatVersion < 1) {
     return { ok: false, error: 'Unsupported backup format version.' }

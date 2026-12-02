@@ -25,7 +25,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      title: 'Training Hub',
+      title: 'Training Hub Etivac',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'Weekly training plan and personal progress log.' },
@@ -34,7 +34,7 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#0e0e0e', media: '(prefers-color-scheme: dark)' },
         { name: 'mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
-        { name: 'apple-mobile-web-app-title', content: 'Training Hub' },
+        { name: 'apple-mobile-web-app-title', content: 'Etivac' },
         { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
       ],
       link: [
@@ -48,8 +48,8 @@ export default defineNuxtConfig({
     registerType: 'autoUpdate',
     manifest: {
       id: '/',
-      name: 'Training Hub',
-      short_name: 'Training Hub',
+      name: 'Training Hub Etivac',
+      short_name: 'Etivac',
       description: 'Weekly training plan and personal progress log.',
       lang: 'en',
       start_url: '/',

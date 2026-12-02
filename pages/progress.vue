@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useHead({ title: 'Progress · Training Hub' })
+useHead({ title: 'Progress · Training Hub Etivac' })
 
 const { weeks } = useWeeks()
 const { state } = useWorkoutProgress()

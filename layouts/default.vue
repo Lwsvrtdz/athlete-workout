@@ -15,8 +15,8 @@ const links = [
   <div class="min-h-dvh">
     <header class="sticky top-0 z-20 border-b border-line bg-bg/95">
       <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-        <NuxtLink to="/" class="display text-2xl" aria-label="Training Hub home">
-          Training<span class="text-accent">Hub</span>
+        <NuxtLink to="/" class="display text-2xl" aria-label="Training Hub Etivac home">
+          Training<span class="text-accent">Hub Etivac</span>
         </NuxtLink>
         <nav aria-label="Main" class="flex h-full items-stretch gap-1">
           <NuxtLink
