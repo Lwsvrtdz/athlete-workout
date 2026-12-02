@@ -1,0 +1,14 @@
+---
+description: Turn a new coach message in .agents/weekly-workouts into a training week. Use when the user adds a week markdown file or asks to add a training week.
+globs: .agents/weekly-workouts/**/*.md
+alwaysApply: false
+---
+
+# Weekly coach messages
+
+A file `.agents/weekly-workouts/week<number>.md` is the coach's message for that week. Adding it, or being asked to add the new week, means follow **Adding a new training week** in `AGENTS.md`.
+
+- Create only the missing `data/workouts/week-<number>.ts`. The number in the markdown name is the week number.
+- If several markdown files have no data file yet, add each of them.
+- Leave a week that already has a data file unchanged unless the user asks to fix a transcription. Keep existing ids.
+- Ask before writing when the message is ambiguous. After writing, show each translated line beside the coach's original line.

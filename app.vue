@@ -1,9 +1,10 @@
 <script setup lang="ts">
-const { setToday } = useWeeks()
+const { setToday, readActiveWeek } = useWeeks()
 const { init } = useWorkoutProgress()
 
 onMounted(() => {
   setToday()
+  readActiveWeek()
   init()
 })
 </script>

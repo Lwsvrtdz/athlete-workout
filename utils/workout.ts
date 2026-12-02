@@ -93,6 +93,19 @@ export function findCurrentWeek(weeks: TrainingWeek[], today: string | null): Tr
   return weeks.reduce((latest, week) => (week.number > latest.number ? week : latest))
 }
 
+/** The athlete's chosen week, or the date/latest default when they have not chosen one that exists. */
+export function resolveActiveWeek(
+  weeks: TrainingWeek[],
+  chosen: number | null,
+  today: string | null,
+): TrainingWeek | null {
+  if (chosen != null) {
+    const match = weeks.find((week) => week.number === chosen)
+    if (match) return match
+  }
+  return findCurrentWeek(weeks, today)
+}
+
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 
 function isValidIsoDate(value: string): boolean {

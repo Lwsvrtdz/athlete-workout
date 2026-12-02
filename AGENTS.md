@@ -4,15 +4,15 @@ Frontend-only Nuxt 3 app (static, Vercel). Workouts are data files; athlete prog
 
 ## Adding a new training week
 
-The coach's Messenger message is pasted by the user. Your job is to turn it into **one new file** and nothing else.
+The coach's message is a markdown file in `.agents/weekly-workouts/`, named `week<number>.md` (for example `week3.md`). When the user adds one of these files, or asks to add the new week, that file is the whole request. Do not ask them to paste the message again.
 
-0. Raw coach messages may be saved in `.agents/weekly-workouts/` (e.g. `week1.md`). Use the one the user points to.
+0. Read every `week*.md` in `.agents/weekly-workouts/`. For each number that has no `data/workouts/week-<number>.ts` yet, create that week. If several are missing, add each one. Leave a week that already has a data file unchanged unless the user asks to correct a transcription.
 1. Read `types/workout.ts` (schema) and `data/workouts/_template.ts` (every structure, annotated).
-2. Create `data/workouts/week-<number>.ts` with `export default defineWeek({ ... })`.
+2. Create `data/workouts/week-<number>.ts` with `export default defineWeek({ ... })`. The number in the markdown name is the week `number`.
    - File name number must equal `number`.
    - Files named `week-<number>.ts` register themselves; there is no index to edit.
-3. Put the untouched (Tagalog) message in `originalMessage`; write all other text in English (see "Language").
-4. Run `npm test` (validates ids, dates, sets) and `npm run typecheck`.
+3. Put the untouched message in `originalMessage`; write all other text in English (see "Language").
+4. Run `npm test` (validates ids, dates, sets) and `npm run typecheck`. Use Node 22 (`.nvmrc`) if the default Node is older.
 5. Do **not** touch components, pages, composables or styles. If the message needs a structure the schema cannot express, stop and tell the user what is missing instead of bending the data.
 
 ### Language: coach messages are in Tagalog
@@ -30,8 +30,7 @@ Everything in `.agents/weekly-workouts/` (and anything pasted from Messenger) is
 - **Every workout is done twice a week.** The app handles this automatically (`sessions` defaults to 2 in `utils/workout.ts`) and tracks each session separately. Only set `sessions` on a workout if the coach says it differs.
 - **A–J warm-up** is shown before every workout from `data/warmups.ts`. Never copy it into weekly files. Only edit `data/warmups.ts` when the user provides the drill details/videos.
 - **Exercise videos:** put the coach's link in the exercise's `videoUrl` (full `http(s)` URL, unchanged). YouTube links (watch, shorts, youtu.be) play embedded in the app with an "Open separately" link; other links just open in a new tab.
-- Message source files may be dropped in `.agents/weekly-workouts/` (e.g. `week1.md`).
-- If the coach gives no workout name or training day, don't invent one: use a neutral `Workout 1`, `Workout 2`… as `name`, omit `day`, and tell the user.
+- If the coach gives no workout name or training day, don't invent one: use a neutral `Workout 1`, `Workout 2`… as `name`, omit `day`, and tell the user. One message with no day split is one workout, done twice.
 
 ### Integrity rules (non-negotiable)
 
@@ -64,7 +63,7 @@ Only correct genuine transcription mistakes, and keep existing ids unchanged.
 - `utils/` – pure logic (validation, progress maths, history, backup parse/merge); covered by `tests/`.
 - `composables/useWorkoutProgress.ts` – the only place that touches `localStorage` (client-side, loaded in `onMounted` to avoid hydration mismatches). `useWeeks.ts` – week lookup and "current week".
 - `components/` – one renderer for all workouts (`WorkoutView` → `BlockView` → `ExerciseCard` / `GroupCard`). No week-specific UI.
-- Current week = week whose `startDate`–`endDate` contains today, otherwise the highest week number.
+- The athlete's week is the number they saved in this browser. If they have not chosen, or that week is gone, use the week whose `startDate`–`endDate` contains today, otherwise the highest week number. Do not add a week picker when adding a week.
 
 ## Commands
 

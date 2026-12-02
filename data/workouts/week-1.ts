@@ -9,6 +9,7 @@ https://www.youtube.com/shorts/DJweKcU86pg
 dumbbell rows 10 reps
 https://www.youtube.com/watch?v=5PoEksoJNaw
 dumbbell deadlift 6 reps
+https://www.youtube.com/shorts/hu3jRvTc_po
 
 ngayon bakit within 3 mins yung matitira sa 3 mins yan yung magiging rest nyo per set then gawin nyo ng 6 sets`,
   workouts: [
@@ -45,7 +46,13 @@ ngayon bakit within 3 mins yung matitira sa 3 mins yan yung magiging rest nyo pe
               reps: 10,
               videoUrl: 'https://www.youtube.com/watch?v=5PoEksoJNaw',
             },
-            { kind: 'exercise', id: 'a4', name: 'Dumbbell deadlift', reps: 6 },
+            { 
+              kind: 'exercise',
+              id: 'a4',
+              name: 'Dumbbell deadlift',
+              reps: 6,
+              videoUrl: 'https://www.youtube.com/shorts/hu3jRvTc_po',
+            },
           ],
         },
       ],

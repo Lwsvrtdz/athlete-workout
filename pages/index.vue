@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { weeks, currentWeek } = useWeeks()
+const { weeks, currentWeek, setActiveWeek } = useWeeks()
 const { state } = useWorkoutProgress()
 
 const summary = computed(() => (currentWeek.value ? weekSummary(currentWeek.value, state.value) : null))
@@ -36,11 +36,24 @@ const previousWeeks = computed(() =>
       <section class="grid gap-6 border-b border-line-strong pb-8 lg:grid-cols-[1fr_20rem] lg:items-end">
         <div>
           <p class="label flex flex-wrap gap-x-3">
-            <span class="text-accent">Current week</span>
+            <span class="text-accent">Your week</span>
             <span v-if="currentWeek.block">{{ currentWeek.block }}</span>
             <span v-if="dateRange">{{ dateRange }}</span>
           </p>
           <h1 class="display mt-1 text-8xl sm:text-9xl">Week {{ currentWeek.number }}</h1>
+          <label v-if="weeks.length > 1" class="mt-4 block max-w-xs" for="active-week">
+            <span class="label">I'm on</span>
+            <select
+              id="active-week"
+              class="field mt-1"
+              :value="currentWeek.number"
+              @change="setActiveWeek(Number(($event.target as HTMLSelectElement).value))"
+            >
+              <option v-for="week in weeks" :key="week.number" :value="week.number">
+                Week {{ week.number }}
+              </option>
+            </select>
+          </label>
         </div>
         <div v-if="summary">
           <p class="text-sm font-semibold">{{ summary.completed }} / {{ summary.total }} workouts completed</p>

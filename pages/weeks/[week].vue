@@ -3,7 +3,7 @@ definePageMeta({ key: (route) => String(route.params.week) })
 
 const route = useRoute()
 const router = useRouter()
-const { weeks, getWeek, currentWeek } = useWeeks()
+const { weeks, getWeek, currentWeek, setActiveWeek } = useWeeks()
 const { state } = useWorkoutProgress()
 
 const week = getWeek(Number(route.params.week))
@@ -54,12 +54,23 @@ function select(id: string, session = 1) {
 
     <header class="mt-2 grid gap-4 sm:grid-cols-[1fr_16rem] sm:items-end">
       <div>
-        <p class="label flex flex-wrap gap-x-3">
+        <p
+          v-if="week.block || dateRange || currentWeek?.number === week.number"
+          class="label flex flex-wrap gap-x-3"
+        >
           <span v-if="week.block">{{ week.block }}</span>
           <span v-if="dateRange">{{ dateRange }}</span>
-          <span v-if="currentWeek?.number === week.number" class="text-accent">Current week</span>
+          <span v-if="currentWeek?.number === week.number" class="text-accent">Your week</span>
         </p>
         <h1 class="display mt-1 text-7xl sm:text-8xl">Week {{ week.number }}</h1>
+        <button
+          v-if="currentWeek?.number !== week.number"
+          type="button"
+          class="btn btn-quiet mt-3"
+          @click="setActiveWeek(week.number)"
+        >
+          Set as my week
+        </button>
       </div>
       <div>
         <p class="text-sm font-semibold">{{ summary.completed }} / {{ summary.total }} workouts completed</p>

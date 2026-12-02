@@ -23,7 +23,7 @@ const dateRange = computed(() => formatDateRange(props.week.startDate, props.wee
       <span class="mt-0.5 flex flex-wrap gap-x-3 text-xs text-muted">
         <span v-if="dateRange">{{ dateRange }}</span>
         <span>{{ week.workouts.length }} {{ week.workouts.length === 1 ? 'workout' : 'workouts' }} · {{ summary.total }} sessions</span>
-        <span v-if="isCurrent" class="font-bold uppercase tracking-wider text-accent">Current</span>
+        <span v-if="isCurrent" class="font-bold uppercase tracking-wider text-accent">Your week</span>
       </span>
     </span>
     <span class="w-20 text-right sm:w-auto sm:text-left">
