@@ -11,7 +11,8 @@ if (!week) {
   throw createError({ statusCode: 404, statusMessage: 'Week not found', fatal: true })
 }
 
-useHead({ title: `Week ${week.number} · Training Hub Etivac` })
+const title = `Week ${week.number} · Training Hub Etivac`
+useSeoMeta({ title, ogTitle: title })
 
 const index = weeks.findIndex((item) => item.number === week.number)
 const previous = weeks[index - 1]

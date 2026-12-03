@@ -1,7 +1,10 @@
 services:
   training-hub:
     container_name: training-hub
-    build: .
+    build:
+      context: .
+      args:
+        NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL:-}
     restart: unless-stopped
     environment:
       NODE_ENV: production

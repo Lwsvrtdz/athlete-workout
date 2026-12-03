@@ -6,6 +6,9 @@ const weekRoutes = readdirSync('./data/workouts')
   .filter((match): match is RegExpExecArray => match !== null)
   .map((match) => `/weeks/${Number(match[1])}`)
 
+const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL ?? '').replace(/\/+$/, '')
+const description = 'Weekly training plan and personal progress log.'
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
@@ -28,7 +31,7 @@ export default defineNuxtConfig({
       title: 'Training Hub Etivac',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Weekly training plan and personal progress log.' },
+        { name: 'description', content: description },
         { name: 'author', content: 'Louise Ishmael Virtudazo' },
         { name: 'theme-color', content: '#f4f3ef', media: '(prefers-color-scheme: light)' },
         { name: 'theme-color', content: '#0e0e0e', media: '(prefers-color-scheme: dark)' },
@@ -36,6 +39,18 @@ export default defineNuxtConfig({
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-title', content: 'Etivac' },
         { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
+        { property: 'og:site_name', content: 'Training Hub Etivac' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:title', content: 'Training Hub Etivac' },
+        { property: 'og:description', content: description },
+        ...(siteUrl
+          ? [
+              { property: 'og:image', content: `${siteUrl}/og-image.png` },
+              { property: 'og:image:width', content: '1200' },
+              { property: 'og:image:height', content: '630' },
+              { property: 'og:image:alt', content: 'Training Hub Etivac' },
+            ]
+          : []),
       ],
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },

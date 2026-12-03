@@ -5,6 +5,7 @@ COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 
 COPY . .
+ARG NUXT_PUBLIC_SITE_URL=
 RUN npm run build
 
 FROM node:22-alpine AS runtime
