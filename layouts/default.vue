@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { notice } = useWorkoutProgress()
 const route = useRoute()
+const { open: installOpen, mode: installMode, accept: acceptInstall, dismiss: dismissInstall } = useInstallPrompt()
 
 const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
 
@@ -12,7 +13,7 @@ const links = [
 </script>
 
 <template>
-  <div class="min-h-dvh">
+  <div class="flex min-h-dvh flex-col">
     <header class="sticky top-0 z-20 border-b border-line bg-bg/95">
       <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
         <NuxtLink to="/" class="display text-2xl" aria-label="Training Hub Etivac home">
@@ -42,9 +43,11 @@ const links = [
       <button class="ml-2 font-semibold underline" @click="notice = null">Dismiss</button>
     </p>
 
-    <main class="mx-auto max-w-5xl px-4 pb-24 pt-6 sm:pt-10">
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 pb-24 pt-6 sm:pt-10">
       <slot />
     </main>
+
+    <InstallPrompt :open="installOpen" :mode="installMode" @accept="acceptInstall" @dismiss="dismissInstall" />
 
     <footer class="border-t border-line">
       <p class="mx-auto max-w-5xl px-4 py-6 text-sm text-muted">
