@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseYouTube, youTubeEmbedUrl } from '../utils/video'
+import { isDirectVideo, parseYouTube, youTubeEmbedUrl } from '../utils/video'
 
 describe('parseYouTube', () => {
   it('parses shorts as vertical videos', () => {
@@ -21,5 +21,18 @@ describe('parseYouTube', () => {
 
   it('builds a privacy-friendly embed url', () => {
     expect(youTubeEmbedUrl('5PoEksoJNaw')).toContain('youtube-nocookie.com/embed/5PoEksoJNaw')
+  })
+})
+
+describe('isDirectVideo', () => {
+  it('recognizes local and absolute video files', () => {
+    expect(isDirectVideo('/warmup/A.mp4')).toBe(true)
+    expect(isDirectVideo('https://cdn.example.com/clip.webm?v=1')).toBe(true)
+    expect(isDirectVideo('/warmup/A.mov')).toBe(true)
+  })
+
+  it('rejects non-video urls', () => {
+    expect(isDirectVideo('/warmup/A.txt')).toBe(false)
+    expect(isDirectVideo('https://www.youtube.com/shorts/OTGC3Yj_LVQ')).toBe(false)
   })
 })
